@@ -1,12 +1,12 @@
 /* Solytics partner program (bieterpost marketing/copy.md 3.12, datenschutz.html section 10).
-   Loads the affiliate snippet only for visitors from a partner link (?ref=<partner>), so
+   Loads the affiliate snippet only for visitors from a partner link (?via=<partner ref>), so
    everybody else makes no request to affiliate.solytics.de. The snippet sets cookies only
    after consent, asked by the notice below. Declining stores nothing, not even the
    decision. The signup form reads the aff_ref cookie itself (index.html). */
 (function () {
   "use strict";
   // Same pattern as s.js and the service's refRE: s.js ignores any other ref, so do not ask.
-  if (!/^[a-z0-9][a-z0-9-]{2,31}$/.test(new URLSearchParams(location.search).get("ref") || "")) return;
+  if (!/^[a-z0-9][a-z0-9-]{2,31}$/.test(new URLSearchParams(location.search).get("via") || "")) return;
 
   var s = document.createElement("script");
   s.src = "https://affiliate.solytics.de/s.js";
